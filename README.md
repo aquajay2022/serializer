@@ -1,6 +1,6 @@
-Basic serializer implementation, works for a fixed struct and the types in it, kind of a stepping stone.
+Basic serializer implementation, works for a fixed struct and the types in it, kind of a stepping stone/proof of concept? (kek).
 
 TODO:
   Deserializer
 
-thank you for your passsion and support.
+Thank you for your passsion and support.
