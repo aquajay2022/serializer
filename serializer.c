@@ -58,8 +58,8 @@ void aquaprint(int n, char* buffer){
 
 int main(void){
     struct message_t test;
-    scanf("%s", test.username);
-    scanf("%s", test.message);
+    fgets((char* restrict)&test.username, sizeof(test.username), stdin);
+    fgets((char* restrict)&test.message, sizeof(test.message), stdin);
     scanf("%u", &test.flags);
     char serialized_bytes[1055]; // I have no idea what I'm doing
     serialize(serialized_bytes, sizeof(test), test);
