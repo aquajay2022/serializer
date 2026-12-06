@@ -32,6 +32,22 @@ void serialize(char* stream, size_t stream_size, struct message_t message/*, siz
     return;
 }
 
+void deserialize(char* stream, struct message_t* message){
+    int offset = 0;
+    if (snprintf(message->username, sizeof(message->username), "%s", stream) == -1){
+        printf("snprintf() failed!\n");
+        return;
+    }
+    offset += (int)sizeof(message->username);
+    if (snprintf(message->message, sizeof(message->message), "%s", stream+offset) == -1){
+        printf("snprintf() failed!\n");
+        return;
+    }
+    offset += (int)sizeof(message->message);
+    message->flags = atoi(stream+offset); //not checking the retval for now
+    return;
+}
+
 void aquaprint(int n, char* buffer){
     for (int i = 0; i < n; ++i){
         putchar(*(buffer+i));
@@ -39,14 +55,16 @@ void aquaprint(int n, char* buffer){
     return;
 }
 
+
 int main(void){
     struct message_t test;
     scanf("%s", test.username);
     scanf("%s", test.message);
     scanf("%u", &test.flags);
     char serialized_bytes[1055]; // I have no idea what I'm doing
-    serialize(serialized_bytes, sizeof(serialized_bytes), test);
+    serialize(serialized_bytes, sizeof(test), test);
     aquaprint((int)sizeof(serialized_bytes), serialized_bytes);
-
+    deserialize(serialized_bytes, &test);
+    printf("\n\ndeserialized:\n\nusername: %s\nmessage: %s\nflags: %u\n", test.username, test.message, test.flags);
     return 0;
 }
